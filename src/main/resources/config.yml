@@ -1,0 +1,93 @@
+# AntiDrop - Chan vut cac item MMOItems quan trong
+#
+# Chi nhung item MMOItems thuoc cac type duoi day (hoac co type cha
+# la mot trong cac type nay) moi bi yeu cau xac nhan truoc khi vut.
+#
+# Cac type mac dinh cua MMOItems co the them/bot tuy y.
+# Vi du: ARMOR, TOOL, SWORD, BOW, STAFF, DAGGER, ...
+protected-types:
+  - ARMOR
+  - TOOL
+  - SWORD
+  - DAGGER
+  - SPEAR
+  - HAMMER
+  - GAUNTLET
+  - WHIP
+  - STAFF
+  - BOW
+  - CROSSBOW
+  - MUSKET
+  - LUTE
+  - CATALYST
+  - OFF_CATALYST
+  - MAIN_CATALYST
+  - ACCESSORY
+  - ORNAMENT
+
+# Cac type KHONG nam trong danh sach nay se duoc vut tu do (khong hoi xac nhan).
+# Cac type nay da duoc go anti-drop cua MMOItems, nen hay can nhac truoc khi them.
+
+# true: cac type custom ke thua tu type o tren cung duoc bao ve.
+# Vi du: GIAPEVENT co parent: ARMOR se duoc bao ve theo ARMOR.
+include-subtypes: true
+
+# Thoi gian (giay) de nhan Q lan 2.
+# Qua thoi gian nay, lan Q tiep theo se tinh la lan xac nhan dau tien.
+confirm-window-seconds: 3
+
+# Chan ca truong hop dang mo inventory/ruong va nhan Q de vut item.
+# Q khi dang mo inventory/ruong duoc xu ly boi InventoryClickEvent,
+# nen hay giu true de khong bi lo duong vut item.
+prevent-container-drop: true
+
+# Che do xac nhan cho nguoi choi Bedrock/PE:
+#   FORM = form goc Bedrock 2 nut lon (khuyen nghi cho PE)
+#   Q2   = bam Q 2 lan giong PC
+#   GUI  = GUI ruong
+# FORM hien cho ca Q, giu item tren hotbar va keo-tha ra ngoai
+# inventory, nen khong bi tu dong vut khi giu item.
+bedrock-confirm-mode: FORM
+
+# Cac the gioi khong ap dung AntiDrop. De trong [] = tat ca the gioi.
+disabled-worlds: []
+
+# Permission bo qua xac nhan. De "" de tat.
+bypass-permission: "antidrop.bypass"
+
+# Bat am thanh canh bao khi phai xac nhan.
+sound-enabled: true
+
+# Luc nem item sau khi xac nhan vut.
+# Tren PE ban kinh nhat do rat nho, nen item can duoc nem ra xa
+# va tam khoa nhat de khong bi nhat lai ngay.
+drop-pickup-delay-ticks: 40
+drop-forward-velocity: 0.45
+drop-upward-velocity: 0.25
+
+# Khi storage day, cho phep vut luon khong can xac nhan.
+# Tranh item bi ket tren cursor/trong tui va mat khi crash.
+bypass-when-inventory-full: true
+
+# Khi player thoat/crash client, tra item dang cam tren cursor
+# ve inventory/ender chest (hoac drop tai cho) de khong mat.
+save-cursor-on-quit: true
+
+# Cach cap nhat item cu khi player vao server / dung lenh update:
+#   REFORGE = rebuild item theo template MMOItems moi nhat
+#             (stats, lore, skill...; giu du lieu theo item-revision.keep-data)
+#   CLEAN   = chi go anti-drop MMOItems + sua lore
+item-update-mode: REFORGE
+
+# Tu dong cap nhat item khi player vao server.
+# Ap dung cho inventory + ender chest + item tren tay.
+auto-update-on-join: true
+update-on-join-delay-ticks: 40
+notify-on-join-update: true
+
+messages:
+  first-drop:
+    - "&c[ʟɪᴇᴍᴠɴ] &cBạn sắp vứt &f{item} &cra khỏi túi đồ!"
+    - "&eNếu chắc chắn, hãy nhấn &cQ &elại trong &c{seconds} giây &eđể xác nhận."
+  confirmed:
+    - "&a[ʟɪᴇᴍᴠɴ] &aĐã vứt &f{item}&a."

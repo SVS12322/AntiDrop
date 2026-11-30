@@ -1,0 +1,26 @@
+name: AntiDrop
+version: '${version}'
+main: com.liemvn.antidrop.AntiDrop
+api-version: '1.21'
+description: Require double-Q confirmation before dropping protected MMOItems gear.
+author: LiemVN
+
+depend:
+  - MMOItems
+softdepend:
+  - floodgate
+
+commands:
+  antidrop:
+    description: AntiDrop admin command
+    usage: '/antidrop reload | /antidrop update [player|all] | /antidrop clean [player|all]'
+    aliases: [ad]
+    permission: antidrop.admin
+
+permissions:
+  antidrop.admin:
+    description: Allows reloading AntiDrop
+    default: op
+  antidrop.bypass:
+    description: Allows dropping protected items without confirmation
+    default: false

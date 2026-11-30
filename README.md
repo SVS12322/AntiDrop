@@ -18,11 +18,6 @@ hoặc bỏ vào rương.
 
 ## Đã gỡ anti-drop của MMOItems
 
-- Đã xóa **261 dòng** `disable-droping: true` trên **19 type** trong
-  `plugins/MMOItems/item/*.yml`.
-- Đã đổi các dòng lore cũ `(Không thể rơi)` thành `(Q 2 lần để vứt)`.
-- Backup trước khi sửa:
-  `plugins/MMOItems/item_backup_before_antidrop_<timestamp>.zip`.
 - Item **đã tồn tại** vẫn có thể còn NBT anti-drop cũ. Plugin sẽ tự gỡ khi người chơi
   Q lần 2, hoặc admin chạy `/antidrop clean <player>` để gỡ ngay trong inventory /
   ender chest / item trên tay.
